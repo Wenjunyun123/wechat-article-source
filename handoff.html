@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微信文章溯源 Skill 交付</title>
+  <style>
+    body { margin: 0; font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202124; background: #f7f8fa; }
+    header { background: #17324d; color: white; padding: 24px 32px; }
+    h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { background: white; border: 1px solid #dfe3e8; border-radius: 8px; padding: 16px; }
+    .status { display: inline-block; padding: 3px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+    .done { background: #dff3e3; color: #176b32; }
+    .blocked { background: #fff2cc; color: #7a5200; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; }
+    .node { background: white; border: 1px solid #cfd8e3; border-radius: 8px; padding: 12px; min-height: 86px; position: relative; }
+    .node:after { content: "→"; position: absolute; right: -15px; top: 35px; color: #6b7280; font-weight: 700; }
+    .node:last-child:after { content: ""; }
+    code { background: #eef2f6; padding: 2px 5px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; background: white; border: 1px solid #dfe3e8; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e8edf2; vertical-align: top; }
+    th { background: #eef3f7; }
+    @media (max-width: 820px) { .grid, .flow { grid-template-columns: 1fr; } .node:after { content: ""; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>微信文章溯源 Skill 交付</h1>
+    <div>状态：本地 skill 已创建、安装、验证；GitHub 推送等待重新授权。</div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>任务架构</h2>
+      <div class="flow">
+        <div class="node"><strong>用户请求</strong><br>把微信文章读取流程内化为 skill，并开源同步到 GitHub。</div>
+        <div class="node"><strong>源码锁定</strong><br>复盘真实成功路径：去掉坏代理，curl 获取微信 HTML，解析正文与元字段。</div>
+        <div class="node"><strong>Skill 实现</strong><br><code>SKILL.md</code> + 提取脚本 + OpenAI UI 元数据。</div>
+        <div class="node"><strong>验证安装</strong><br>仓库副本与 <code>~/.codex/skills</code> 副本均通过校验。</div>
+        <div class="node"><strong>GitHub</strong><br>本地提交完成；远端创建/推送被失效 token 阻塞。</div>
+      </div>
+    </section>
+
+    <section class="grid" style="margin-top:16px">
+      <div class="card">
+        <h2>交付物</h2>
+        <p><span class="status done">完成</span></p>
+        <p><code>wechat-article-source/SKILL.md</code></p>
+        <p><code>wechat-article-source/scripts/extract_wechat_article.py</code></p>
+        <p><code>wechat-article-source/agents/openai.yaml</code></p>
+      </div>
+      <div class="card">
+        <h2>本地内化</h2>
+        <p><span class="status done">完成</span></p>
+        <p>已复制到 <code>/Users/Dario/.codex/skills/wechat-article-source</code>。</p>
+      </div>
+      <div class="card">
+        <h2>GitHub 同步</h2>
+        <p><span class="status blocked">等待授权</span></p>
+        <p><code>gh auth status</code> 显示账号 <code>Wenjunyun123</code> token invalid。</p>
+      </div>
+    </section>
+
+    <section style="margin-top:16px">
+      <h2>验证证据</h2>
+      <table>
+        <tr><th>检查</th><th>结果</th></tr>
+        <tr><td>Skill 官方校验</td><td><code>Skill is valid!</code>，仓库路径通过。</td></tr>
+        <tr><td>安装副本校验</td><td><code>Skill is valid!</code>，<code>~/.codex/skills/wechat-article-source</code> 通过。</td></tr>
+        <tr><td>脚本实测</td><td>从 <code>/private/tmp/wechat_article.html</code> 成功抽出标题「让Codex无限进步！Agent版X来了～」、公众号「袋鼠帝AI客栈」、发布时间 <code>2026-05-28 08:30:00</code>。</td></tr>
+        <tr><td>本地提交</td><td><code>43b90d3 feat(wechat-article-source): add article extraction skill</code>。</td></tr>
+      </table>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>续接动作</h2>
+      <p>完成 GitHub 设备登录后，运行 <code>gh repo create Wenjunyun123/wechat-article-source --public --source . --remote origin --push</code>，或先创建远端再 <code>git push -u origin main</code>。</p>
+    </section>
+  </main>
+</body>
+</html>
