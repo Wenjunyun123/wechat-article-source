@@ -1,0 +1,3 @@
+display_name: 微信文章溯源
+short_description: 读取微信公众号文章正文并反查可信信息源
+default_prompt: 读取这篇微信公众号文章，总结要点并找出相关信息源。
